@@ -1,0 +1,22 @@
+<h1>Lista de Vecinos</h1>
+<ul>
+  <li *ngFor="let vecino of vecinos">
+    <strong dGritar>{{ vecino.nombre }}</strong>
+    Piso: {{ vecino.piso | pMayusculas }}<br>
+    Deuda: {{ vecino.deuda }} €<br>
+
+    <button (click)="seleccionarVecino(vecino)">Editar</button>
+    <button (click)="eliminarVecino(vecino.id)">Eliminar</button>
+  </li>
+</ul>
+<button (click)="ordenarPorDeuda()">Ordenar por deuda</button>
+
+<h2>Formulario</h2>
+<label>Nombre:</label>
+<input type="text" [(ngModel)]="nombre" [disabled]="id !== null"><br>
+<label>Piso:</label>
+<input type="text" [(ngModel)]="piso"><br>
+<label>Deuda:</label>
+<input type="number" [(ngModel)]="deuda" [disabled]= "id !== null"><br>
+<button *ngIf="id === null" (click)="anadirVecino()">Añadir</button>
+<button *ngIf="id !== null" (click)="actualizarVecino()">Actualizar</button>
